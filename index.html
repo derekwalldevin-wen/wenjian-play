@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" class="wj-defer-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0e1b1c" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>问剑</title>
+    <link rel="preload" as="image" href="./ui/title/wenjian_calligraphy.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./ui/title/cinnabar_seal.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./ui/title/enter_jade_plaque.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./ui/title/difficulty_idle.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./ui/title/difficulty_selected.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./ui/title/gallery_jade_pendant.webp" fetchpriority="high" />
+    <link rel="preload" as="font" href="./fonts/noto-serif-sc.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="./fonts/ma-shan-zheng.woff2" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DqiMivUx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-D4ZCANY8.js">
+    <link rel="modulepreload" crossorigin href="./assets/index--F1-sN9R.js">
+    <link rel="modulepreload" crossorigin href="./assets/definitions-DhhC4SGN.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CpRs97i9.css">
+  </head>
+  <body>
+    <!-- Shared SVG filters for authentic rough wolf-hair calligraphy brush strokes -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="brush-hero" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.038 0.065" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="brush-subtle" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05 0.08" numOctaves="2" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <canvas id="wenjian-canvas"></canvas>
+    <div id="ui-root"></div>
+  </body>
+</html>
