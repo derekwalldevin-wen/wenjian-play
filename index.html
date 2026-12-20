@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="wj-defer-bg">
+<html lang="zh-CN" class="wj-defer-bg wj-title-sheet">
   <head>
     <script>window.__WENJIAN_WEB_BUILD__ = true;</script>
     <meta charset="UTF-8" />
@@ -7,21 +7,63 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#0e1b1c" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
     <title>问剑</title>
-    <link rel="preload" as="image" href="./ui/title/wenjian_calligraphy.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./ui/title/cinnabar_seal.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./ui/title/enter_jade_plaque.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./ui/title/difficulty_idle.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./ui/title/difficulty_selected.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./ui/title/gallery_jade_pendant.webp" fetchpriority="high" />
-    <link rel="preload" as="font" href="./fonts/noto-serif-sc.woff2" type="font/woff2" crossorigin />
-    <link rel="preload" as="font" href="./fonts/ma-shan-zheng.woff2" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="./assets/index-DRxf7kb7.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-vendor-BZJJ7CgD.js">
-    <link rel="modulepreload" crossorigin href="./assets/index--F1-sN9R.js">
-    <link rel="modulepreload" crossorigin href="./assets/definitions-DhhC4SGN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CpRs97i9.css">
+    <link rel="icon" type="image/webp" href="/wenjian-play/ui/title/cinnabar_seal.webp" />
+    <!-- The same distant mountains used by the interactive cover. The DOM owns the
+         single set of title controls, even if models are still being decoded. -->
+    <link rel="preload" as="fetch" href="/wenjian-play/geometry/qinglu_mountain_rings.bin" crossorigin="anonymous" />
+    <link rel="preload" as="image" href="/wenjian-play/textures/xuan_paper_256.webp" />
+    <link rel="preload" as="image" href="/wenjian-play/sets/renjian/s2c3_horizon.webp" crossorigin="anonymous" />
+    <style>
+      html,body { margin:0; background:#0e1b1c; }
+      #wj-launch-sky {
+        position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;
+        background:
+          linear-gradient(0deg,#28484288,transparent 40%),
+          linear-gradient(110deg,#f8ecd673,transparent 65%),
+          #e6dcc5;
+      }
+      #wj-launch-sky .horizon {
+        position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:32% 50%;
+        opacity:.82; z-index:-1;
+      }
+      #wj-launch-sky .ink-signature {
+        position:absolute; left:clamp(30px,11vw,224px); top:clamp(82px,14vh,144px);
+        height:clamp(190px,min(47vh,32vw),480px); width:auto;
+        filter:drop-shadow(0 1px 3px #f7e9c496);
+      }
+      @media (max-height:550px) {
+        #wj-launch-sky .ink-signature { top:max(63px,env(safe-area-inset-top)); height:min(51vh,26vw); }
+      }
+      @media (orientation:portrait),(max-width:610px) {
+        #wj-launch-sky .horizon { object-position:16% 50%; }
+        #wj-launch-sky .ink-signature { left:10vw; top:max(16vh,96px); height:min(30vh,47vw); }
+      }
+      #ui-root:not(:empty) + #wj-launch-sky .ink-signature { display:none; }
+      html:not(.wj-title-sheet) #wj-launch-sky { display:none; }
+      html.ink-cover #wj-launch-sky { opacity:0; visibility:hidden; }
+      @media (prefers-reduced-motion:no-preference) {
+        html.ink-cover #wj-launch-sky { transition:opacity .42s ease-out,visibility 0s .42s; }
+      }
+    </style>
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/wenjian_calligraphy.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/cinnabar_seal.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/enter_jade_plaque.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/difficulty_idle.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/difficulty_selected.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wenjian-play/ui/title/gallery_jade_pendant.webp" fetchpriority="high" />
+    <link rel="preload" as="font" href="/wenjian-play/fonts/noto-serif-sc.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/wenjian-play/fonts/ma-shan-zheng.woff2" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/wenjian-play/assets/game-BVYg8KYr.js"></script>
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/three-vendor-BZZvaRIc.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/CourtLight-DBrnTqT_.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/PaperChallenge-qdPc6rYV.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/WaterSurface-BV2wZxMm.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/SwordEnv-C9mjJlgc.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/index--F1-sN9R.js">
+    <link rel="modulepreload" crossorigin href="/wenjian-play/assets/definitions-DhhC4SGN.js">
+    <link rel="stylesheet" crossorigin href="/wenjian-play/assets/game-Bi1rRzJK.css">
   </head>
   <body>
     <!-- Shared SVG filters for authentic rough wolf-hair calligraphy brush strokes -->
@@ -39,5 +81,9 @@
     </svg>
     <canvas id="wenjian-canvas"></canvas>
     <div id="ui-root"></div>
+    <div id="wj-launch-sky" aria-hidden="true">
+      <img class="horizon" alt="" src="/wenjian-play/sets/renjian/s2c3_horizon.webp" crossorigin="anonymous" />
+      <img class="ink-signature" alt="" src="/wenjian-play/ui/title/wenjian_calligraphy.webp" />
+    </div>
   </body>
 </html>
